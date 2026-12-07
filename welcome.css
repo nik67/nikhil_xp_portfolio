@@ -1,0 +1,108 @@
+/* Custom Fonts */
+@font-face {
+    font-family: 'Tahoma';
+    src: url('assets/fonts/tahoma.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Tahoma-bold';
+    src: url('assets/fonts/tahomabold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+    user-select: none;
+    background-color: #000;
+}
+
+.fs-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-top-bar {
+    height: 100px;
+    background-color: #002d99;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+.welcome-bottom-bar {
+    height: 100px;
+    background-color: #002d99;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+.welcome-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.pixelated-bg {
+    background-color: #587cdb;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+
+.welcome-text {
+    font-size: 3.5rem;
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+    font-family: 'Tahoma', Arial, sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0px;
+}
+
+.welcome-center:before {
+    background: linear-gradient(90deg, transparent, #bad7f8, transparent, transparent);
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0px;
+    width: 100%;
+}
+
+.welcome-center:after {
+    background: linear-gradient(90deg, transparent, #f8953d, transparent, transparent);
+    bottom: 0px;
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+}
+
+/* Mobile Override */
+@media screen and (max-width: 767px) {
+    .welcome-text {
+        font-size: 2rem;
+    }
+}

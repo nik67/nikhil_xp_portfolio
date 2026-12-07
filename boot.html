@@ -1,0 +1,41 @@
+<!DOCTYPE html> 
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Windows XP Boot Screen</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="boot.css">
+   </head>
+   <body>
+      <div id="boot-screen" class="fs-screen pixelated-bg">
+         <div class="boot-window">
+            <div class="boot-logo-container">
+               <div class="windows__logo">
+                  <div class="windows__logo--inner red"></div>
+                  <div class="windows__logo--inner green"></div>
+                  <div class="windows__logo--inner blue"></div>
+                  <div class="windows__logo--inner yellow"></div>
+               </div>
+            </div>
+            <div class="logo">
+               <p class="mid">Nikhil Sahni<span class="xp">xp</span></p>
+               <p class="bottom">Web Dev</p>
+            </div>
+            <div class="boot-container">
+               <div class="boot-box"></div>
+               <div class="boot-box"></div>
+               <div class="boot-box"></div>
+            </div>
+         </div>
+         <div class="boot-footer">
+            <div class="boot-footer-text">For the best experience<br>Enter Full Screen (F11)</div>
+            <div class="boot-footer-logo">Portfolio<sup>&reg;</sup></div>
+         </div>
+      </div>
+      <script src="xp-nav.js"></script>
+      <script> setTimeout(() => { goToXpPage('login'); }, 2200); </script> 
+   </body>
+</html>

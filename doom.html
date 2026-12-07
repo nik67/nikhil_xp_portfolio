@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: crosshair;
+        }
+
+        #game-container {
+            position: relative;
+            width: 90vw;
+            height: 56.25vw;
+            /* 16:10 Aspect Ratio (400 / 640 = 0.625) 
+                               Wait 16:10 is 0.625. 400/640 is 0.625.
+                               So 90vw * 0.625 = 56.25vw. */
+            max-width: 1280px;
+            max-height: 800px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+            border: 2px solid #222;
+        }
+
+        #screen {
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #cc0000;
+            font-family: 'Courier New', Courier, monospace;
+            z-index: 10;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        #overlay h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0 #330000;
+        }
+
+        #overlay p {
+            font-size: 1.5rem;
+            color: #aaa;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        #overlay .hint {
+            margin-top: 2rem;
+            color: #ff9900;
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Responsive scaling */
+        @media (max-aspect-ratio: 16/10) {
+            #game-container {
+                width: 90vw;
+                height: calc(90vw * 0.625);
+            }
+        }
+
+        @media (min-aspect-ratio: 16/10) {
+            #game-container {
+                height: 90vh;
+                width: calc(90vh / 0.625);
+            }
+        }
+
+        /* Virtual Controls */
+        #virtual-controls {
+            display: none;
+            position: absolute;
+            bottom: 5%;
+            left: 0;
+            width: 100%;
+            padding: 0 5%;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 20;
+            pointer-events: none;
+        }
+        
+        .dpad, .action-buttons {
+            pointer-events: auto;
+            opacity: 0.6;
+        }
+
+        .dpad {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dpad-mid {
+            display: flex;
+            gap: 40px;
+        }
+
+        .v-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .v-btn[data-key="fire"] {
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255,50,50,0.8);
+        }
+
+        /* Menu / Start Buttons */
+        .menu-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-self: center;
+        }
+
+        .btn-small {
+            width: 40px !important;
+            height: 25px !important;
+            font-size: 10px !important;
+            border-radius: 12px !important;
+            background: rgba(100, 100, 100, 0.3) !important;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            #virtual-controls { display: flex; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="game-container">
+        <div id="overlay">
+            <h1>DOOM</h1>
+            <p>WASD / Arrow Keys to Move<br>Mouse or Left/Right to Turn<br>Space to Open Doors &nbsp;|&nbsp; Ctrl / Left Click to Fire</p>
+            <p class="hint">CLICK TO START</p>
+        </div>
+        <canvas id="screen" width="640" height="400"></canvas>
+        
+        <div id="virtual-controls">
+            <div class="dpad">
+                <div class="v-btn" data-key="up">W</div>
+                <div class="dpad-mid">
+                    <div class="v-btn" data-key="left">A</div>
+                    <div class="v-btn" data-key="right">D</div>
+                </div>
+                <div class="v-btn" data-key="down">S</div>
+            </div>
+            <div class="menu-buttons">
+                <div class="v-btn btn-small" data-key="esc">ESC</div>
+                <div class="v-btn btn-small" data-key="enter">ENT</div>
+            </div>
+            <div class="action-buttons">
+                <div class="v-btn" data-key="use">USE</div>
+                <div class="v-btn" data-key="fire">FIRE</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        "use strict"
+        var memory = new WebAssembly.Memory({ initial: 108 })
+        const canvas = document.getElementById("screen")
+        const ctx = canvas.getContext("2d", { alpha: false })
+        const overlay = document.getElementById("overlay")
+
+        const doom_screen_width = 320 * 2
+        const doom_screen_height = 200 * 2
+
+        function getMilliseconds() {
+            return performance.now()
+        }
+
+
+        function drawCanvas(ptr) {
+            const doom_screen = new Uint8ClampedArray(
+                memory.buffer,
+                ptr,
+                doom_screen_width * doom_screen_height * 4
+            )
+            const img = new ImageData(doom_screen, doom_screen_width, doom_screen_height)
+            ctx.putImageData(img, 0, 0)
+        }
+
+        var importObject = {
+            js: {
+                js_console_log: (offset, length) => { },
+                js_stdout: (offset, length) => { },
+                js_stderr: (offset, length) => { },
+                js_milliseconds_since_start: getMilliseconds,
+                js_draw_screen: drawCanvas,
+            },
+            env: {
+                memory: memory,
+            },
+        }
+
+        document.addEventListener("contextmenu", (e) => e.preventDefault())
+
+        async function fetchAndInstantiateWasm() {
+            // First try local doom.wasm, with fallback to public CDN
+            const sources = [
+                "doom.wasm",
+                "https://diekmann.github.io/wasm-fizzbuzz/doom/doom.wasm"
+            ];
+            
+            let lastErr = null;
+            for (const src of sources) {
+                try {
+                    const response = await fetch(src);
+                    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+                    
+                    try {
+                        return await WebAssembly.instantiateStreaming(response.clone(), importObject);
+                    } catch (streamErr) {
+                        console.warn("instantiateStreaming failed, falling back to arrayBuffer:", streamErr);
+                        const buffer = await response.arrayBuffer();
+                        return await WebAssembly.instantiate(buffer, importObject);
+                    }
+                } catch (err) {
+                    console.warn(`Failed loading WASM from ${src}:`, err);
+                    lastErr = err;
+                }
+            }
+            throw lastErr || new Error("Failed to load DOOM engine.");
+        }
+
+        fetchAndInstantiateWasm().then(
+            (obj) => {
+                obj.instance.exports.main();
+
+                const doomKeyCode = function (keyCode) {
+                    switch (keyCode) {
+                        case 8: return 127
+                        case 13: return 13 // Enter
+                        case 17: return 0x80 + 0x1d // RCTRL
+                        case 18: return 0x80 + 0x38 // RALT
+                        case 27: return 27 // ESC
+                        case 37: return 0xac // LEFT (Turn)
+                        case 38: return 0xad // UP
+                        case 39: return 0xae // RIGHT (Turn)
+                        case 40: return 0xaf // DOWN
+                        case 87: return 0xad // W -> Forward
+                        case 83: return 0xaf // S -> Backward
+                        case 65: return 0x2c // A -> Strafe Left (Decoupled!)
+                        case 68: return 0x2e // D -> Strafe Right (Decoupled!)
+                        case 32: return 32   // Space / Use
+                        default:
+                            if (keyCode >= 65 && keyCode <= 90) return keyCode + 32
+                            if (keyCode >= 112 && keyCode <= 123) return keyCode + 75
+                            return keyCode
+                    }
+                }
+
+                const keyDown = (keyCode) => {
+                    if (keyCode) obj.instance.exports.add_browser_event(0, keyCode);
+                };
+                const keyUp = (keyCode) => {
+                    if (keyCode) obj.instance.exports.add_browser_event(1, keyCode);
+                };
+
+                window.addEventListener("keydown", (event) => {
+                    keyDown(doomKeyCode(event.keyCode))
+                    if ([37, 38, 39, 40, 87, 83, 65, 68, 32].includes(event.keyCode)) {
+                        event.preventDefault()
+                    }
+                }, false)
+
+                window.addEventListener("keyup", (event) => {
+                    keyUp(doomKeyCode(event.keyCode))
+                }, false)
+
+                const isTouchDevice = () => "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+                const requestLock = () => {
+                    if (!isTouchDevice()) {
+                        try {
+                            const req = canvas.requestPointerLock?.();
+                            if (req && typeof req.catch === "function") {
+                                req.catch(() => {});
+                            }
+                        } catch (_) {}
+                    }
+                };
+
+                /* Mouse Shooting & Pointer Lock */
+                canvas.addEventListener("mousedown", (e) => {
+                    if (!isTouchDevice()) {
+                        if (document.pointerLockElement !== canvas) {
+                            requestLock();
+                        } else if (e.button === 0) {
+                            keyDown(0x80 + 0x1d);
+                        }
+                    }
+                });
+
+                canvas.addEventListener("mouseup", (e) => {
+                    if (e.button === 0 && !isTouchDevice()) {
+                        keyUp(0x80 + 0x1d);
+                    }
+                });
+
+                /* Pointer Lock UI Sync */
+                document.addEventListener("pointerlockchange", () => {
+                    if (!isTouchDevice()) {
+                        if (document.pointerLockElement === canvas) {
+                            overlay.classList.add("hidden");
+                        } else {
+                            overlay.classList.remove("hidden");
+                            const hint = overlay.querySelector(".hint");
+                            if (hint) hint.innerText = "CLICK TO RESUME";
+                        }
+                    }
+                });
+
+                document.addEventListener("pointerlockerror", () => {
+                    // In case pointer lock is denied by browser/iframe, don't trap player behind overlay
+                    overlay.classList.add("hidden");
+                });
+
+                overlay.addEventListener("click", () => {
+                    overlay.classList.add("hidden");
+                    requestLock();
+                    window.focus();
+                    canvas.focus();
+                });
+                
+                /* Virtual Touch Controls Map */
+                const vMap = {
+                    "up": 0xad, "down": 0xaf, "left": 0xac, "right": 0xae, 
+                    "use": 32, "fire": 0x80 + 0x1d,
+                    "esc": 27, "enter": 13
+                };
+                
+                document.querySelectorAll(".v-btn").forEach(btn => {
+                    btn.addEventListener("pointerdown", (e) => {
+                        e.preventDefault();
+                        btn.style.opacity = "1";
+                        if (vMap[btn.dataset.key]) keyDown(vMap[btn.dataset.key]);
+                    });
+                    const release = (e) => {
+                        e.preventDefault();
+                        btn.style.opacity = "";
+                        if (vMap[btn.dataset.key]) keyUp(vMap[btn.dataset.key]);
+                    };
+                    btn.addEventListener("pointerup", release);
+                    btn.addEventListener("pointerout", release);
+                    btn.addEventListener("pointercancel", release);
+                });
+
+                /* HIGH-PERFORMANCE MOUSE TURNING */
+                document.addEventListener("mousemove", (e) => {
+                    if (document.pointerLockElement === canvas) {
+                        const moveX = e.movementX;
+                        // Sensible threshold to prevent jitter
+                        if (moveX < -0.5) {
+                            keyDown(0xac); // Left
+                            setTimeout(() => keyUp(0xac), 10);
+                        } else if (moveX > 0.5) {
+                            keyDown(0xae); // Right
+                            setTimeout(() => keyUp(0xae), 10);
+                        }
+                    }
+                });
+
+                function step(timestamp) {
+                    obj.instance.exports.doom_loop_step()
+                    window.requestAnimationFrame(step)
+                }
+                window.requestAnimationFrame(step)
+            }
+        ).catch(err => {
+            console.error("Critical Error loading WASM:", err);
+            overlay.innerHTML = "<h1>ERROR</h1><p>Failed to load DOOM engine. CORS or network issue likely.</p>";
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Sahni XP - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="fs-screen">
+        <div class="login-top-bar"></div>
+        <div class="login-center-wrapper pixelated-bg">
+            <div class="login-left">
+                <div class="login-windows-logo login-flag">
+                    <div class="login-windows-logo--inner red"></div>
+                    <div class="login-windows-logo--inner green"></div>
+                    <div class="login-windows-logo--inner blue"></div>
+                    <div class="login-windows-logo--inner yellow"></div>
+                </div>
+                <div class="login-branding">
+                    <h1>Nikhil Sahni<span class="xp">xp</span></h1>
+                    <h2>Web Dev</h2>
+                </div>
+                <p class="login-instruction">To begin, click on Nikhil Sahni to log in</p>
+            </div>
+            <div class="login-divider"></div>
+            <div class="login-right">
+                <div class="user-picker" onclick="login()">
+                    <img class="user-avatar-img" src="assets/icon/userprofile.gif" alt="Nikhil Sahni Profile">
+                    <div class="user-info">
+                        <div class="user-name">Nikhil Sahni</div>
+                        <div class="user-desc">Web Dev</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="login-bottom-bar">
+            <div class="login-action" onclick="restart()">
+                <div class="action-icon action-restart"></div>
+                <span>Restart Nikhil Sahni XP</span>
+            </div>
+            <div class="login-footer-text">
+                After you log on, the system's yours to explore.<br>
+                Every detail has been designed with a purpose.
+            </div>
+        </div>
+    </div>
+
+    <script src="xp-nav.js"></script>
+    <script>
+        function login() {
+            goToXpPage('welcome');
+        }
+        function restart() {
+            goToXpPage('boot');
+        }
+    </script>
+</body>
+
+</html>

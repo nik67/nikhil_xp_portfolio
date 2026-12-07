@@ -1,0 +1,494 @@
+/* Custom Fonts */
+@font-face {
+    font-family: 'Tahoma';
+    src: url('assets/fonts/tahoma.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Tahoma-bold';
+    src: url('assets/fonts/tahomabold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, "MS Sans Serif", sans-serif;
+    overflow: hidden;
+    user-select: none;
+    background-color: #000;
+}
+
+/* Full Screen Pages */
+.fs-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+}
+
+/* Login Screen */
+#login-screen {
+    background-color: #3a6ea5;
+    display: flex;
+    flex-direction: column;
+    z-index: 9998;
+    color: white;
+    font-family: 'Tahoma', Arial, sans-serif;
+}
+
+.login-top-bar {
+    height: 100px;
+    background-color: #002d99;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+.login-bottom-bar {
+    height: 100px;
+    background-color: #002d99;
+    border-top: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    width: 100%;
+}
+
+.login-center-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    position: relative;
+}
+
+.login-center-wrapper:before {
+    background: linear-gradient(90deg, transparent, #bad7f8, transparent, transparent);
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0px;
+    width: 100%;
+}
+
+.login-center-wrapper:after {
+    background: linear-gradient(90deg, transparent, #f8953d, transparent, transparent);
+    bottom: 0px;
+    content: "";
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    width: 100%;
+}
+
+.login-content-inner {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    width: 100%;
+}
+
+.login-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding-right: 4rem;
+}
+
+.login-flag {
+    margin-right: 10px;
+    margin-bottom: 2rem;
+}
+
+/* Login specific Windows Logo */
+.login-windows-logo {
+    font-size: 8px;
+    width: 15em;
+    transform: skew(-10deg);
+    display: inline-block;
+    position: relative;
+}
+
+.login-windows-logo--inner {
+    width: calc(50% - 0.5em);
+    height: auto;
+    display: inline-block;
+    padding: calc(47% - 0.5em) 0 0;
+    position: relative;
+    float: left;
+    background-size: 2px 2px, 2px 2px, 300% 100% !important;
+}
+
+.login-windows-logo--inner:before {
+    content: '';
+    width: 100%;
+    height: 3em;
+    position: absolute;
+    top: -2em;
+    left: 0;
+    border-radius: 100% 60% 0 0;
+    background-size: 2px 2px, 2px 2px, 300% 100% !important;
+}
+
+.login-windows-logo--inner:after {
+    content: '';
+    width: 100%;
+    height: 3em;
+    position: absolute;
+    top: calc(100% - 2em);
+    left: 0;
+    background-color: #587cdb;
+    border: 0 solid #587cdb;
+    border-radius: 100% 60% 0 0;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+
+.login-windows-logo .red {
+    margin: 19px 0 2em 0;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+
+.login-windows-logo .red:before {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+
+.login-windows-logo .green {
+    margin: 0 0 4em 0.8em;
+    transform: rotate(180deg);
+    z-index: 1;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+
+.login-windows-logo .green:before {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+
+.login-windows-logo .blue {
+    clear: both;
+    top: -1em;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+
+.login-windows-logo .blue:before {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+
+.login-windows-logo .yellow {
+    margin: 0 0 0 0.8em;
+    transform: rotate(180deg);
+    top: -3em;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+
+.login-windows-logo .yellow:before {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+
+.pixelated-bg {
+    background-color: #587cdb;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+
+.login-branding {
+    text-align: right;
+    margin-top: -20px;
+}
+
+.login-branding h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    letter-spacing: -1px;
+    margin: 0;
+    font-family: 'Pixelify Sans', Arial, sans-serif;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.8);
+    text-align: left;
+}
+
+.login-branding h1 span {
+    font-size: 1.5rem;
+    color: #ff6821;
+    vertical-align: super;
+    margin-left: 5px;
+    letter-spacing: 0;
+}
+
+.login-branding h2 {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: white;
+    margin: 0;
+    font-style: italic;
+    text-align: left;
+}
+
+.login-instruction {
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: .25px;
+    margin-right: 0;
+    margin-top: 24px;
+    color: white;
+}
+
+.login-divider {
+    background: linear-gradient(180deg, rgba(186, 215, 248, 0) 0, #bad7f8 40%, #bad7f8 60%, rgba(186, 215, 248, 0));
+    bottom: 20%;
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    top: 20%;
+    transform: translateX(-50%);
+    width: 2px;
+    z-index: 0;
+}
+
+.login-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 4rem;
+}
+
+.user-picker {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: pointer;
+    padding: 0.75rem 5rem 0.75rem 1.125rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+    margin: 20px 0;
+    min-width: auto;
+    opacity: 1;
+    width: auto;
+    z-index: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.user-picker:hover:before {
+    opacity: 1;
+}
+
+.user-picker:hover {
+    background: transparent;
+}
+
+.user-picker:hover .user-avatar-img {
+    border-color: #f8953d;
+}
+
+.user-picker:hover .user-desc {
+    color: #f8953d;
+}
+
+.user-picker:before {
+    background: linear-gradient(90deg, #113fa6 0%, #113fa6 70%, transparent 100%);
+    border-radius: inherit;
+    content: "";
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: opacity .3s ease;
+    width: 100%;
+    z-index: -1;
+}
+
+.user-avatar-img {
+    width: 70px;
+    height: auto;
+    background-color: #e3e3e3;
+    border: 3px solid #fff;
+    border-radius: 5px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+    transition: border-color .3s;
+}
+
+.user-name {
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    font-family: 'Tahoma-bold', 'Tahoma', Arial, sans-serif;
+}
+
+.user-desc {
+    color: #002da7;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-top: 2px;
+    transition: color 0.3s;
+}
+
+.login-action {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.action-restart {
+    width: 28px;
+    height: 28px;
+    background-color: #4cb84e;
+    border-radius: 3px;
+    margin-right: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    background-image: url('assets/icon/restart.webp');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.login-footer-text {
+    text-align: right;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.welcome-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.welcome-text {
+    font-size: 3.5rem;
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+    font-family: 'Tahoma', Arial, sans-serif;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: -2px;
+}
+
+/* Mobile Override */
+@media screen and (max-width: 767px) {
+    .welcome-text {
+        font-size: 2rem;
+    }
+    .login-center-wrapper {
+        padding: 0 10px;
+        flex-direction: column;
+    }
+
+    .login-left {
+        padding-right: 0;
+        align-items: center;
+        text-align: center;
+        flex: none;
+        margin-top: 20px;
+    }
+
+    .login-right {
+        padding-left: 0;
+        align-items: center;
+        flex: none;
+    }
+
+    .login-divider {
+        display: none;
+    }
+
+    .user-picker {
+        padding: 0.5rem 1rem;
+        min-width: unset;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .login-top-bar {
+        height: 50px;
+    }
+
+    .login-windows-logo {
+        transform: skew(-10deg) scale(0.8);
+        margin-bottom: 10px;
+    }
+
+    .login-instruction {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+
+    .user-picker {
+        margin: 10px 0;
+    }
+
+    .login-bottom-bar {
+        padding: 15px 20px;
+        flex-direction: column;
+        height: auto;
+        gap: 15px;
+    }
+
+    .login-footer-text {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+}

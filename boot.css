@@ -1,0 +1,309 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    background-color: #000;
+}
+
+.fs-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Boot Screen */
+#boot-screen {
+    background-color: black;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    position: relative;
+}
+
+.boot-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.boot-logo-container {
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Base sizing for the CSS logo: 8px em matches ~120px total width */
+/* Container for the 4 logo panes */
+.windows__logo {
+    font-size: 8px; /* Controls the overall scale */
+    width: 15em;
+    transform: skew(-10deg);
+    display: inline-block;
+    position: relative;
+}
+
+/* Base styles for each color quadrant */
+.windows__logo--inner {
+    width: calc(50% - 0.5em);
+    height: auto;
+    display: inline-block;
+    padding: calc(47% - 0.5em) 0 0;
+    position: relative;
+    float: left;
+    background-size: 2px 2px, 2px 2px, 300% 100% !important;
+    animation: flowWave 3s linear infinite;
+}
+
+/* The waving animation */
+@keyframes flowWave {
+    0% { background-position: 0px 0px, 0px 0px, -100% 50%; }
+    100% { background-position: 0px 0px, 0px 0px, 100% 50%; }
+}
+
+/* Top curve of the flag */
+.windows__logo--inner:before {
+    content: '';
+    width: 100%;
+    height: 3em;
+    position: absolute;
+    top: -2em;
+    left: 0;
+    border-radius: 100% 60% 0 0;
+    background-size: 2px 2px, 2px 2px, 300% 100% !important;
+    animation: flowWave 3s linear infinite;
+}
+
+/* Bottom cutout (blends into the background color) */
+.windows__logo--inner:after {
+    content: '';
+    width: 100%;
+    height: 3em;
+    position: absolute;
+    top: calc(100% - 2em);
+    left: 0;
+    background-color: #000000; /* Must match your background color */
+    border: 0.1em solid #000000;
+    border-radius: 100% 60% 0 0;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+
+/* Color: Red (Top Left) */
+.windows__logo .red {
+    margin: 19px 0 2em 0;
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+.windows__logo .red:before {
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+
+/* Color: Green (Top Right) */
+.windows__logo .green {
+    margin: 0 0 4em 0.8em;
+    transform: rotate(180deg);
+    z-index: 1;
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+.windows__logo .green:before {
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+
+/* Color: Blue (Bottom Left) */
+.windows__logo .blue {
+    clear: both;
+    top: -1em;
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+.windows__logo .blue:before {
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+
+/* Color: Yellow (Bottom Right) */
+.windows__logo .yellow {
+    margin: 0 0 0 0.8em;
+    transform: rotate(180deg);
+    top: -3em;
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+.windows__logo .yellow:before {
+    background: 
+        linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+
+.boot-window .logo {
+    margin: 6px auto 40px auto;
+}
+
+.boot-window .logo p {
+    margin: 0;
+    padding: 0;
+}
+
+.boot-window .mid {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 36px;
+    font-family: 'Pixelify Sans', Arial, sans-serif;
+    color: white;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.boot-window .mid span {
+    font-size: 32px;
+    display: inline-block;
+    vertical-align: top;
+    color: #FF6821;
+    margin-top: -22px;
+    letter-spacing: 0;
+    margin-left: 5px;
+}
+
+.boot-window .bottom {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 30px;
+    margin-left: 10px !important;
+    font-style: italic;
+    font-family: 'Pixelify Sans', Arial, sans-serif;
+    color: white;
+    text-align: left;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.boot-container {
+    width: 150px;
+    height: 18px;
+    border: 2px solid #b2b2b2;
+    border-radius: 7px;
+    margin: 0 auto;
+    padding: 2px 1px;
+    overflow: hidden;
+    font-size: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+.boot-box {
+    width: 9px;
+    background: linear-gradient(to bottom, #2838c7 0%, #5979ef 17%, #869ef3 32%, #869ef3 45%, #5979ef 59%, #2838c7 100%);
+    display: inline-block;
+    margin-right: 2px;
+    animation: loader 2s infinite linear;
+}
+
+@keyframes loader {
+    0% {
+        transform: translate(-30px);
+    }
+
+    100% {
+        transform: translate(150px);
+    }
+}
+
+.boot-footer {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.boot-footer-text {
+    font-size: 0.85rem;
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+.boot-footer-logo {
+    font-size: 1.5rem;
+    font-family: 'Pixelify Sans', Arial, sans-serif;
+    font-weight: bold;
+    font-style: italic;
+    color: white;
+}
+
+.pixelated-bg {
+  /* The base Windows XP blue color */
+  background-color: #3a6ea5;
+  
+  /* Layered gradients to create the pixel grid */
+  background-image: 
+    /* Fine 2px dark grid (shadows) */
+    linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px),
+    
+    /* Slightly larger 4px light grid (highlights) */
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    
+  /* Define the sizes for each layer */
+  background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+@media screen and (max-width: 767px) {
+    .boot-window .mid {
+        font-size: 32px;
+    }
+    .boot-window .mid span {
+        font-size: 20px;
+        margin-top: -15px;
+    }
+    .boot-window .bottom {
+        font-size: 16px;
+    }
+    .boot-footer {
+        bottom: 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+    .boot-footer-text {
+        font-size: 0.75rem;
+    }
+}

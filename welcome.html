@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Sahni XP - Welcome</title>
+    <link rel="stylesheet" href="welcome.css">
+</head>
+
+<body>
+    <div id="welcome-screen" class="fs-screen">
+        <div class="welcome-top-bar"></div>
+        <div class="welcome-center pixelated-bg">
+            <div class="welcome-text">welcome</div>
+        </div>
+        <div class="welcome-bottom-bar"></div>
+    </div>
+
+    <script src="xp-nav.js"></script>
+    <script>
+        const startupSound = new Audio('assets/music/notification/windowsxp.mp3');
+
+        startupSound.play().then(() => {
+            // Audio is playing successfully. Wait for it to end.
+            startupSound.addEventListener('ended', () => {
+                goToXpPage('desktop');
+            });
+        }).catch(err => {
+            console.warn("Autoplay was blocked or file missing:", err);
+            // Fallback: If audio couldn't play, transition after 2 seconds
+            setTimeout(() => {
+                goToXpPage('desktop');
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>

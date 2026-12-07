@@ -1,0 +1,584 @@
+/* =========================================================
+   Nikhil Sahni - Modern UI Developer Portfolio Stylesheet
+   Crafted with modern CSS variables, responsive architecture,
+   and clean developer dark-mode aesthetic.
+========================================================= */
+
+:root {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-card-hover: rgba(30, 41, 59, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(59, 130, 246, 0.4);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary-accent: #3b82f6;
+  --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --cyan-accent: #38bdf8;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Typography Helpers */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-light-secondary {
+  color: var(--text-muted);
+}
+
+.max-w-600 {
+  max-width: 600px;
+}
+
+.max-w-800 {
+  max-width: 800px;
+}
+
+/* Modern Navbar */
+.modern-navbar {
+  background-color: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 0;
+  transition: all 0.3s ease;
+}
+
+.brand-avatar {
+  width: 38px;
+  height: 38px;
+  background: var(--primary-gradient);
+  color: white;
+  font-weight: 800;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.brand-name {
+  font-weight: 700;
+  color: #fff;
+  font-size: 1.05rem;
+  display: block;
+  line-height: 1.2;
+}
+
+.brand-role {
+  font-size: 0.75rem;
+  color: var(--cyan-accent);
+  font-family: var(--font-mono);
+  display: block;
+}
+
+.navbar .nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #fff;
+}
+
+/* Hero Section & Glows */
+.hero-section {
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow-1 {
+  position: absolute;
+  top: -150px;
+  left: -100px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(11, 15, 25, 0) 70%);
+  pointer-events: none;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  top: 100px;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(11, 15, 25, 0) 70%);
+  pointer-events: none;
+}
+
+.status-pill {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #34d399;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* Buttons */
+.btn-primary-gradient {
+  background: var(--primary-gradient);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+  color: white;
+}
+
+.btn-outline-custom {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-custom:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Badges */
+.badge-tech {
+  background: rgba(30, 41, 59, 0.6);
+  color: #cbd5e1;
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease;
+}
+
+.badge-tech:hover {
+  border-color: var(--cyan-accent);
+  color: #fff;
+}
+
+/* Code Card Mockup */
+.hero-code-card {
+  background: #0f172a;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.code-card-header {
+  background: #1e293b;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mac-btn {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.mac-close { background-color: #ef4444; }
+.mac-min { background-color: #f59e0b; }
+.mac-max { background-color: #10b981; }
+
+.token-keyword { color: #f43f5e; font-weight: 600; }
+.token-var { color: #60a5fa; }
+.token-key { color: #38bdf8; }
+.token-string { color: #a3e635; }
+.token-number { color: #f59e0b; }
+.token-boolean { color: #c084fc; }
+.token-comment { color: #64748b; font-style: italic; }
+
+/* Metrics Counter Cards */
+.metrics-bar {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(17, 24, 39, 0.4);
+}
+
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-highlight);
+}
+
+.metric-num {
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+}
+
+/* Featured Project Card */
+.project-featured-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-featured-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-highlight);
+}
+
+.project-preview-frame {
+  background: #000000;
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-preview-frame:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.3);
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-highlight);
+}
+
+.project-icon-box {
+  width: 48px;
+  height: 48px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* =========================================================
+   AUTHENTIC WINDOWS XP BOOT SCREEN CSS (Scoped to Preview)
+========================================================= */
+.xp-boot-screen-wrap {
+  background-color: #000000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  min-height: 280px;
+  position: relative;
+  user-select: none;
+}
+
+.xp-boot-logo-container {
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: center;
+}
+
+.xp-windows-logo {
+  font-size: 7px;
+  width: 15em;
+  transform: skew(-10deg);
+  display: inline-block;
+  position: relative;
+}
+
+.xp-windows-logo-inner {
+  width: calc(50% - 0.5em);
+  height: auto;
+  display: inline-block;
+  padding: calc(47% - 0.5em) 0 0;
+  position: relative;
+  float: left;
+  background-size: 2px 2px, 2px 2px, 300% 100% !important;
+  animation: xpFlowWave 3s linear infinite;
+}
+
+@keyframes xpFlowWave {
+  0% { background-position: 0px 0px, 0px 0px, -100% 50%; }
+  100% { background-position: 0px 0px, 0px 0px, 100% 50%; }
+}
+
+.xp-windows-logo-inner:before {
+  content: '';
+  width: 100%;
+  height: 3em;
+  position: absolute;
+  top: -2em;
+  left: 0;
+  border-radius: 100% 60% 0 0;
+  background-size: 2px 2px, 2px 2px, 300% 100% !important;
+  animation: xpFlowWave 3s linear infinite;
+}
+
+.xp-windows-logo-inner:after {
+  content: '';
+  width: 100%;
+  height: 3em;
+  position: absolute;
+  top: calc(100% - 2em);
+  left: 0;
+  background-color: #000000;
+  border: 0.1em solid #000000;
+  border-radius: 100% 60% 0 0;
+  background-image: 
+      linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 2px 2px, 2px 2px, 4px 4px, 4px 4px;
+}
+
+/* Logo Quadrant Colors */
+.xp-windows-logo .red {
+  margin: 16px 0 2em 0;
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+.xp-windows-logo .red:before {
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #e55301, #ff7b1a 20%, #e54b00 50%, #ba3400 80%, #9e2300);
+}
+
+.xp-windows-logo .green {
+  margin: 0 0 4em 0.8em;
+  transform: rotate(180deg);
+  z-index: 1;
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+.xp-windows-logo .green:before {
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #59a509, #8ae214 20%, #61bd00 50%, #468c00 80%, #397400);
+}
+
+.xp-windows-logo .blue {
+  clear: both;
+  top: -1em;
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+.xp-windows-logo .blue:before {
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #0651c3, #3890ff 20%, #0063e1 50%, #0042bd 80%, #002ea4);
+}
+
+.xp-windows-logo .yellow {
+  margin: 0 0 0 0.8em;
+  transform: rotate(180deg);
+  top: -3em;
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+.xp-windows-logo .yellow:before {
+  background: 
+      linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, #d8a200, #ffd61a 20%, #ebb100 50%, #b88600 80%, #9d7000);
+}
+
+.xp-boot-text-brand {
+  margin: 6px auto 25px auto;
+  text-align: center;
+}
+
+.xp-boot-mid {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 28px;
+  font-family: 'Pixelify Sans', Arial, sans-serif;
+  color: white;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 0 #000;
+  margin: 0;
+}
+
+.xp-boot-mid span {
+  font-size: 24px;
+  display: inline-block;
+  vertical-align: top;
+  color: #FF6821;
+  margin-top: -16px;
+  margin-left: 4px;
+}
+
+.xp-boot-bottom {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 22px;
+  font-style: italic;
+  font-family: 'Pixelify Sans', Arial, sans-serif;
+  color: white;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+  margin: 0;
+}
+
+.xp-boot-container {
+  width: 140px;
+  height: 16px;
+  border: 2px solid #b2b2b2;
+  border-radius: 6px;
+  margin: 0 auto;
+  padding: 1px;
+  overflow: hidden;
+  font-size: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.xp-boot-box {
+  width: 8px;
+  background: linear-gradient(to bottom, #2838c7 0%, #5979ef 17%, #869ef3 32%, #869ef3 45%, #5979ef 59%, #2838c7 100%);
+  display: inline-block;
+  margin-right: 2px;
+  animation: xpLoader 2s infinite linear;
+}
+
+@keyframes xpLoader {
+  0% { transform: translate(-30px); }
+  100% { transform: translate(140px); }
+}
+
+.xp-boot-overlay-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #38bdf8;
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Skills Cards */
+.skill-group-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-group-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-highlight);
+}
+
+.skill-list li {
+  padding: 0.4rem 0;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+/* Experience Timeline */
+.timeline-container {
+  max-width: 800px;
+  position: relative;
+  border-left: 2px solid rgba(59, 130, 246, 0.3);
+  padding-left: 2rem;
+  margin-left: 1rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2.6rem;
+  top: 1.2rem;
+  width: 14px;
+  height: 14px;
+  background-color: var(--primary-accent);
+  border: 3px solid var(--bg-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary-accent);
+}
+
+.timeline-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-card:hover {
+  border-color: var(--border-highlight);
+  transform: translateX(4px);
+}
+
+/* Contact Card */
+.contact-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.contact-info-pill {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .timeline-container {
+    padding-left: 1.5rem;
+  }
+  .timeline-dot {
+    left: -2.1rem;
+  }
+}

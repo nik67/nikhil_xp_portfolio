@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<!--
+    =========================================================
+    Nikhil Sahni XP Portfolio
+    © 2025 Nikhil Sahni. All Rights Reserved.
+    =========================================================
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil Sahni XP Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mediaplayer.css">
+    <link rel="stylesheet" href="musicplayer.css">
+    <link rel="stylesheet" href="projects_explorer.css">
+</head>
+
+<body>
+    <!-- Desktop -->
+    <div id="desktop" class="fs-screen">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" ondblclick="openWindow('resume')" onclick="selectIcon(this)" data-window="resume">
+                <div class="icon-img resume-icon"></div>
+                <span class="icon-label">My Resume</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('projects')" onclick="selectIcon(this)"
+                data-window="projects">
+                <div class="icon-img projects-icon"></div>
+                <span class="icon-label">My Projects</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('about')" onclick="selectIcon(this)" data-window="about">
+                <div class="icon-img about-icon"></div>
+                <span class="icon-label">About Me</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('contact')" onclick="selectIcon(this)"
+                data-window="contact">
+                <div class="icon-img contact-icon"></div>
+                <span class="icon-label">Contact Me</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('pinball')" onclick="selectIcon(this)"
+                data-window="pinball">
+                <div class="icon-img pinball-icon"></div>
+                <span class="icon-label">3D Pinball</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('doom')" onclick="selectIcon(this)" data-window="doom">
+                <div class="icon-img doom-icon"></div>
+                <span class="icon-label">DOOM</span>
+            </div>
+        </div>
+
+        <!-- Window Container for dynamic windows -->
+        <div id="window-layer"></div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <button class="start-btn" onclick="toggleStartMenu()">
+                <div class="start-logo"></div>
+                <span>start</span>
+            </button>
+            <div class="taskbar-apps" id="taskbar-apps">
+                <!-- Open apps appear here -->
+            </div>
+            <div class="system-tray">
+                <div class="tray-icons">
+                    <img class="tray-icon" id="info-icon" src="assets/icon/welcome.webp" title="Info">
+                    <img class="tray-icon crt-toggle" src="assets/icon/crt.webp" onclick="toggleCrt()"
+                        title="Toggle CRT Effect">
+                    <img class="tray-icon" src="assets/icon/fullscreen.webp" onclick="toggleFullscreen()"
+                        title="Toggle Fullscreen">
+                </div>
+                <div class="clock" id="clock">12:00 PM</div>
+            </div>
+        </div>
+
+        <!-- Balloon Root -->
+        <div id="balloon-root" class="balloon-hidden">
+            <div class="balloon">
+                <button class="balloon__close" aria-label="Close"></button>
+                <div class="balloon__header">
+                    <img decoding="async" loading="lazy" class="balloon__header__img" src="assets/icon/welcome.webp"
+                        alt="welcome" width="16" height="16">
+                    <span class="balloon__header__text" style="font-weight: bold;">Welcome to Nikhil Sahni XP</span>
+                </div>
+                <p class="balloon__text__first" style="padding: 0 8px 0 2px;">A faithful XP-inspired interface,
+                    custom-built<br>to showcase my work and attention to detail.</p>
+                <p class="balloon__text__second" style="padding: 0 8px 0 2px; margin-top: 8px;">
+                    Get Started: <a href="#" id="balloon-about-link" style="color: blue; text-decoration: underline;"
+                        onclick="openWindow('about'); hideBalloon(); return false;">About Me</a> |
+                    <a href="#" id="balloon-projects-link" style="color: blue; text-decoration: underline;"
+                        onclick="openWindow('projects'); hideBalloon(); return false;">My Projects</a>
+                </p>
+            </div>
+        </div>
+
+
+
+        <!-- Start Menu -->
+        <div class="start-menu hidden" id="start-menu">
+            <div class="start-menu-header">
+                <div class="user-avatar small">
+                    <img src="assets/icon/userprofile.gif" alt="Nikhil Sahni" width="100%" height="100%"
+                        style="border-radius: 3px; border: 1px solid #fff;">
+                </div>
+                <span class="username">Nikhil Sahni</span>
+            </div>
+            <div class="start-menu-body">
+                <div class="start-menu-left">
+                    <div class="start-item" onclick="openWindow('projects'); toggleStartMenu();">
+                        <div class="start-icon projects-icon-small"></div>
+                        <div class="start-item-text">
+                            <strong>My Projects</strong>
+                            <span>View my work</span>
+                        </div>
+                    </div>
+                    <div class="start-item" onclick="openWindow('contact'); toggleStartMenu();">
+                        <div class="start-icon contact-icon-small"></div>
+                        <div class="start-item-text">
+                            <strong>Contact Me</strong>
+                            <span>Send me a message</span>
+                        </div>
+                    </div>
+                    <div class="start-sep"></div>
+                    <div class="start-item" onclick="openWindow('about'); toggleStartMenu();">
+                        <div class="start-icon about-icon-small"></div>
+                        <span>About Me</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('resume'); toggleStartMenu();">
+                        <div class="start-icon resume-icon-small"></div>
+                        <span>My Resume</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('mediaPlayer'); toggleStartMenu();">
+                        <div class="start-icon media-icon-small"></div>
+                        <span>Media Player</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('musicplayer'); toggleStartMenu();">
+                        <div class="start-icon musicplayer-icon-small"></div>
+                        <span>Music Player</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('paint'); toggleStartMenu();">
+                        <div class="start-icon paint-icon-small"></div>
+                        <span>Paint</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('doom'); toggleStartMenu();">
+                        <div class="start-icon doom-icon-small"></div>
+                        <span>DOOM</span>
+                    </div>
+
+                    <div class="all-programs-container">
+                        <div class="all-programs-btn">
+                            <span>All Programs</span>
+                            <div class="all-programs-arrow"></div>
+                        </div>
+                        <div class="all-programs-menu">
+                            <div class="all-programs-item" onclick="openWindow('about'); toggleStartMenu();">
+                                <div class="start-icon about-icon-small"></div>
+                                <span>About Me</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('projects'); toggleStartMenu();">
+                                <div class="start-icon projects-icon-small"></div>
+                                <span>My Projects</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('resume'); toggleStartMenu();">
+                                <div class="start-icon resume-icon-small"></div>
+                                <span>My Resume</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('contact'); toggleStartMenu();">
+                                <div class="start-icon contact-icon-small"></div>
+                                <span>Contact Me</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('mediaPlayer'); toggleStartMenu();">
+                                <div class="start-icon media-icon-small"></div>
+                                <span>Media Player</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('musicplayer'); toggleStartMenu();">
+                                <div class="start-icon musicplayer-icon-small"></div>
+                                <span>Music Player</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('images'); toggleStartMenu();">
+                                <div class="start-icon image-icon-small"></div>
+                                <span>Image Viewer</span>
+                            </div>
+                            <div class="all-programs-item" onclick="openWindow('cmd'); toggleStartMenu();">
+                                <div class="start-icon cmd-icon-small"></div>
+                                <span>Command Prompt</span>
+                            </div>
+                            <div class="all-programs-item"
+                                onclick="showSocialPopup('instagram', 'Instagram', 'https://instagram.com/nikhilsahni240'); toggleStartMenu();">
+                                <div class="start-icon instagram-icon-small"></div>
+                                <span>Instagram</span>
+                            </div>
+                            <div class="all-programs-item"
+                                onclick="showSocialPopup('github', 'GitHub', 'https://github.com/nikhilsahni240'); toggleStartMenu();">
+                                <div class="start-icon github-icon-small"></div>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="all-programs-item"
+                                onclick="showSocialPopup('linkedin', 'LinkedIn', 'https://linkedin.com/in/nikhilsahni240'); toggleStartMenu();">
+                                <div class="start-icon linkedin-icon-small"></div>
+                                <span>LinkedIn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="start-menu-right">
+                    <div class="start-item social-item"
+                        onclick="showSocialPopup('instagram', 'Instagram', 'https://instagram.com/nikhilsahni240'); toggleStartMenu();">
+                        <div class="start-icon instagram-icon-small"></div>
+                        <span>Instagram</span>
+                    </div>
+                    <div class="start-item social-item"
+                        onclick="showSocialPopup('github', 'GitHub', 'https://github.com/nikhilsahni240'); toggleStartMenu();">
+                        <div class="start-icon github-icon-small"></div>
+                        <span>GitHub</span>
+                    </div>
+                    <div class="start-item social-item"
+                        onclick="showSocialPopup('linkedin', 'LinkedIn', 'https://linkedin.com/in/nikhilsahni240'); toggleStartMenu();">
+                        <div class="start-icon linkedin-icon-small"></div>
+                        <span>LinkedIn</span>
+                    </div>
+                    <div class="start-sep-right"></div>
+                    <div class="start-item recent-trigger">
+                        <div class="start-icon recent-icon-small"></div>
+                        <span>Recently Used</span>
+                        <span class="mut-menu-arrow">►</span>
+                        <div class="recent-menu">
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-html"></div><span>HTML</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-css"></div><span>CSS</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-js"></div><span>Javascript</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-dw"></div><span>Dreamweaver</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-bs"></div><span>Bootstrap</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-chatgpt"></div><span>ChatGPT</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-claude"></div><span>Claude</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-core"></div><span>SiteCore</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-docker"></div><span>Docker</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-git"></div><span>Git</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-copilot"></div><span>GitHub</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-obs"></div><span>OBS Studio</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-vscode"></div><span>VS Code</span>
+                            </div>
+                            <div class="recent-menu-item">
+                                <div class="sw-icon sw-wordpress"></div><span>Wordpress</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="start-sep-btm"></div>
+                    <div class="start-item" onclick="openWindow('cmd'); toggleStartMenu();">
+                        <div class="start-icon cmd-icon-small"></div>
+                        <span>Command Prompt</span>
+                    </div>
+                    <div class="start-item" onclick="openWindow('images'); toggleStartMenu();">
+                        <div class="start-icon image-icon-small"></div>
+                        <span>Image Viewer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="start-menu-footer">
+                <div class="log-off" onclick="logOff()">
+                    <div class="icon-logoff"></div> Log Off
+                </div>
+                <div class="turn-off" onclick="restart()">
+                    <div class="icon-turnoff"></div> Shut Down
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hybrid Mobile Overlay Toggle -->
+    <button class="mobile-desktop-toggle hidden" onclick="toggleDesktopMode()">Desktop Mode</button>
+
+    <!-- Templates -->
+    <template id="window-template">
+        <div class="window xp-window" onmousedown="focusWindow(this)" ontouchstart="focusWindow(this)">
+            <div class="resizer n" onmousedown="startResize(event, 'n')" ontouchstart="startResize(event, 'n')"></div>
+            <div class="resizer s" onmousedown="startResize(event, 's')" ontouchstart="startResize(event, 's')"></div>
+            <div class="resizer e" onmousedown="startResize(event, 'e')" ontouchstart="startResize(event, 'e')"></div>
+            <div class="resizer w" onmousedown="startResize(event, 'w')" ontouchstart="startResize(event, 'w')"></div>
+            <div class="resizer nw" onmousedown="startResize(event, 'nw')" ontouchstart="startResize(event, 'nw')">
+            </div>
+            <div class="resizer ne" onmousedown="startResize(event, 'ne')" ontouchstart="startResize(event, 'ne')">
+            </div>
+            <div class="resizer sw" onmousedown="startResize(event, 'sw')" ontouchstart="startResize(event, 'sw')">
+            </div>
+            <div class="resizer se" onmousedown="startResize(event, 'se')" ontouchstart="startResize(event, 'se')">
+            </div>
+            <div class="title-bar" onmousedown="dragWindow(event, this)" ontouchstart="dragWindow(event, this)">
+                <div class="title-bar-text">
+                    <span class="window-icon"></span>
+                    <span class="window-title">Window Title</span>
+                </div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize" class="min-btn" onclick="minimizeWindow(this)"></button>
+                    <button aria-label="Maximize" class="max-btn" onclick="maximizeWindow(this)"></button>
+                    <button aria-label="Close" class="close-btn" onclick="closeWindow(this)"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <!-- Content injected here -->
+            </div>
+        </div>
+    </template>
+
+    <template id="taskbar-app-template">
+        <div class="taskbar-app" onclick="restoreWindow(this)">
+            <span class="app-icon"></span>
+            <span class="app-title">App</span>
+        </div>
+    </template>
+
+    <script src="xp-nav.js"></script>
+    <script src="script.js"></script>
+    <script src="pinball.js"></script>
+    <script src="mediaplayer.js"></script>
+</body>
+
+</html>
