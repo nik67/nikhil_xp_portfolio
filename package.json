@@ -1,0 +1,12 @@
+{
+  "name": "nikhil-sahni-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nikhil Sahni Portfolio & Windows XP Web OS with self-hosted Netlify visitor tracking",
+  "scripts": {
+    "build": "echo Static portfolio build ready"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}
