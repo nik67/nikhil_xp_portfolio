@@ -2,7 +2,7 @@
 
 A high-fidelity, interactive Windows XP-inspired portfolio OS built with vanilla HTML, CSS, and JavaScript.
 
-![Nikhil Sahni XP Portfolio Mockup](assets/images/human.png)
+![Nikhil Sahni XP Portfolio Mockup](assets/images/readme-mockup.png)
 
 ## 🚀 Features
 
