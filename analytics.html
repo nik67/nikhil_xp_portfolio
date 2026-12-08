@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Analytics Dashboard | Nikhil Sahni Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 & Bootstrap 5.3 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(17, 24, 39, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-highlight: rgba(59, 130, 246, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-1 {
+      top: -180px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+
+    .bg-glow-2 {
+      bottom: -200px;
+      right: -140px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+
+    .dashboard-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+    }
+
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-gradient);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-highlight);
+    }
+
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .status-pill {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .btn-primary-gradient {
+      background: var(--primary-gradient);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary-gradient:hover {
+      color: #fff;
+      filter: brightness(1.08);
+    }
+
+    .btn-outline-custom {
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline-custom:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .country-row {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .country-row:last-child {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    pre.raw-json {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1rem;
+      color: #93c5fd;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      max-height: 260px;
+      overflow: auto;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="container py-4 py-lg-5 dashboard-wrap">
+    <!-- Top Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary-subtle">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-avatar">NS</div>
+        <div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <h1 class="h4 fw-bold text-white mb-0">Portfolio Analytics</h1>
+            <span id="live-pill" class="status-pill d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill">
+              <span class="status-dot"></span>
+              <span id="live-status-text">Live</span>
+            </span>
+          </div>
+          <div class="text-secondary small mono mt-1">
+            nikhilsahni-portfolio.netlify.app &middot; Last visit: <span id="last-visit-text">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button id="refresh-btn" class="btn btn-primary-gradient btn-sm px-3 py-2 rounded-pill fw-semibold">
+          <i class="fas fa-rotate-right me-1"></i> Refresh
+        </button>
+        <a href="./" data-xp-page="./" class="btn btn-outline-custom btn-sm px-3 py-2 rounded-pill fw-semibold">
+          <i class="fas fa-arrow-left me-1"></i> Portfolio
+        </a>
+      </div>
+    </div>
+
+    <!-- Error / Local Notice Banner -->
+    <div id="error-banner" class="alert alert-warning d-none mb-4" role="alert"></div>
+
+    <!-- KPI Grid -->
+    <div class="row g-3 g-lg-4 mb-4">
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">Total Visits</span>
+            <div class="kpi-icon bg-primary-subtle text-primary"><i class="fas fa-eye"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-total">—</div>
+          <div class="kpi-sub">All homepage loads</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">Unique Sessions</span>
+            <div class="kpi-icon bg-info-subtle text-info"><i class="fas fa-user-check"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-unique">—</div>
+          <div class="kpi-sub" id="kpi-unique-sub">Deduplicated per browser session</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">Windows XP Launches</span>
+            <div class="kpi-icon bg-warning-subtle text-warning"><i class="fas fa-power-off"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-xp">—</div>
+          <div class="kpi-sub" id="kpi-xp-sub">Boot button &amp; preview clicks</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">XP Desktop Reached</span>
+            <div class="kpi-icon bg-success-subtle text-success"><i class="fas fa-desktop"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-desktop">—</div>
+          <div class="kpi-sub" id="kpi-desktop-sub">Completed Boot &rarr; Login &rarr; Desktop</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">Resume Views</span>
+            <div class="kpi-icon bg-danger-subtle text-danger"><i class="fas fa-file-pdf"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-resume-views">—</div>
+          <div class="kpi-sub">Opened Nikhil.pdf in browser</div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <div class="dash-card kpi-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="text-secondary small fw-semibold">Resume Downloads</span>
+            <div class="kpi-icon bg-primary-subtle text-primary"><i class="fas fa-download"></i></div>
+          </div>
+          <div class="kpi-value text-white mb-1" id="kpi-resume-downloads">—</div>
+          <div class="kpi-sub">Direct PDF downloads</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engagement & Countries Row -->
+    <div class="row g-4 mb-4">
+      <!-- Conversion / Engagement Funnel -->
+      <div class="col-lg-6">
+        <div class="dash-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 fw-bold text-white mb-0">Visitor Engagement</h2>
+            <span class="small text-secondary mono">Conversion Rates</span>
+          </div>
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-light">Homepage &rarr; Windows XP Boot</span>
+              <span class="mono text-info" id="rate-xp">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill bg-warning" id="bar-xp" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-light">XP Boot &rarr; Reached Desktop</span>
+              <span class="mono text-success" id="rate-desktop">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill bg-success" id="bar-desktop" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-light">Homepage &rarr; Resume View or Download</span>
+              <span class="mono text-primary" id="rate-resume">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill bg-primary" id="bar-resume" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visitors by Country -->
+      <div class="col-lg-6">
+        <div class="dash-card p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 fw-bold text-white mb-0">Visitors by Country</h2>
+            <span class="small text-secondary mono" id="country-total-label">0 countries</span>
+          </div>
+          <div id="countries-list">
+            <p class="text-secondary small mb-0">Loading country breakdown...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Raw JSON Toggle -->
+    <div class="dash-card p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="small text-secondary">
+          <i class="fas fa-database me-2 text-primary"></i>
+          Data source: <span class="mono text-light">/api/visits</span> (Netlify Blobs)
+        </div>
+        <button class="btn btn-outline-custom btn-sm px-3 rounded-pill" type="button" data-bs-toggle="collapse" data-bs-target="#rawJsonWrap">
+          Toggle Raw JSON
+        </button>
+      </div>
+      <div class="collapse mt-3" id="rawJsonWrap">
+        <pre class="raw-json" id="raw-json">{}</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="xp-nav.js"></script>
+  <script>
+    (function () {
+      const refreshBtn = document.getElementById('refresh-btn');
+      const errorBanner = document.getElementById('error-banner');
+      const liveStatusText = document.getElementById('live-status-text');
+
+      function pct(num, den) {
+        if (!den || den <= 0) return 0;
+        return Math.min(100, Math.round((num / den) * 100));
+      }
+
+      function formatTime(iso) {
+        if (!iso) return 'No visits recorded yet';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return iso;
+        const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+        let rel = 'just now';
+        if (diffSec >= 86400) rel = `${Math.floor(diffSec / 86400)}d ago`;
+        else if (diffSec >= 3600) rel = `${Math.floor(diffSec / 3600)}h ago`;
+        else if (diffSec >= 60) rel = `${Math.floor(diffSec / 60)}m ago`;
+        else if (diffSec >= 5) rel = `${diffSec}s ago`;
+        return `${d.toLocaleString()} (${rel})`;
+      }
+
+      function renderCountries(countries, totalVisits) {
+        const container = document.getElementById('countries-list');
+        const totalLabel = document.getElementById('country-total-label');
+        const entries = Object.entries(countries || {}).sort((a, b) => b[1] - a[1]);
+
+        totalLabel.textContent = `${entries.length} ${entries.length === 1 ? 'country' : 'countries'}`;
+        if (!entries.length) {
+          container.innerHTML = '<p class="text-secondary small mb-0">No country data yet.</p>';
+          return;
+        }
+
+        const totalCountryHits = entries.reduce((acc, [, c]) => acc + c, 0) || totalVisits || 1;
+        container.innerHTML = entries
+          .map(([country, count]) => {
+            const share = Math.round((count / totalCountryHits) * 100);
+            const safeName = country.replace(/[<>&"]/g, '');
+            return `
+              <div class="country-row">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-white fw-medium">${safeName}</span>
+                  <span class="mono text-secondary">${count.toLocaleString()} (${share}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill bg-info" style="width: ${share}%;"></div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderStats(stats) {
+        const total = stats.totalVisits || 0;
+        const unique = stats.uniqueVisitors || 0;
+        const xp = stats.xpLaunches || 0;
+        const desktop = stats.desktopVisits || 0;
+        const rViews = stats.resumeViews || 0;
+        const rDownloads = stats.resumeDownloads || 0;
+
+        document.getElementById('kpi-total').textContent = total.toLocaleString();
+        document.getElementById('kpi-unique').textContent = unique.toLocaleString();
+        document.getElementById('kpi-xp').textContent = xp.toLocaleString();
+        document.getElementById('kpi-desktop').textContent = desktop.toLocaleString();
+        document.getElementById('kpi-resume-views').textContent = rViews.toLocaleString();
+        document.getElementById('kpi-resume-downloads').textContent = rDownloads.toLocaleString();
+
+        document.getElementById('last-visit-text').textContent = formatTime(stats.lastVisit);
+
+        const xpRate = pct(xp, total);
+        const desktopRate = pct(desktop, xp || total);
+        const resumeRate = pct(rViews + rDownloads, total);
+
+        document.getElementById('rate-xp').textContent = `${xpRate}%`;
+        document.getElementById('bar-xp').style.width = `${xpRate}%`;
+
+        document.getElementById('rate-desktop').textContent = `${desktopRate}%`;
+        document.getElementById('bar-desktop').style.width = `${desktopRate}%`;
+
+        document.getElementById('rate-resume').textContent = `${resumeRate}%`;
+        document.getElementById('bar-resume').style.width = `${resumeRate}%`;
+
+        renderCountries(stats.countries, total);
+        document.getElementById('raw-json').textContent = JSON.stringify(stats, null, 2);
+      }
+
+      async function loadStats() {
+        refreshBtn.disabled = true;
+        refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Refreshing';
+        errorBanner.classList.add('d-none');
+
+        if (window.location.protocol === 'file:') {
+          liveStatusText.textContent = 'Local File';
+          errorBanner.innerHTML = 'Opened via <code>file://</code>. Live Netlify stats load when viewing this page at <strong>https://nikhilsahni-portfolio.netlify.app/analytics</strong>.';
+          errorBanner.classList.remove('d-none');
+          refreshBtn.disabled = false;
+          refreshBtn.innerHTML = '<i class="fas fa-rotate-right me-1"></i> Refresh';
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/visits', { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          liveStatusText.textContent = 'Live';
+          renderStats(data);
+        } catch (err) {
+          liveStatusText.textContent = 'Offline';
+          errorBanner.textContent = `Could not fetch /api/visits (${err.message}). Make sure Netlify Functions are deployed.`;
+          errorBanner.classList.remove('d-none');
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.innerHTML = '<i class="fas fa-rotate-right me-1"></i> Refresh';
+        }
+      }
+
+      refreshBtn.addEventListener('click', loadStats);
+      loadStats();
+      setInterval(loadStats, 30000);
+    })();
+  </script>
+</body>
+</html>

@@ -25,6 +25,11 @@
   to = "/desktop.html"
   status = 200
 
+[[redirects]]
+  from = "/analytics"
+  to = "/analytics.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
